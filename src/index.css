@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dream-white: #fff7fb;
+  --dream-pink: #f7c9de;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #1a0f1e;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--dream-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.font-display {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+}
+.font-logo {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+/* ── microcopy ─────────────────────────────────────────────── */
+.microcopy {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: clamp(9px, 0.85vw, 12px);
+}
+
+/* ── ornate notched-corner button ──────────────────────────── */
+.ornate-btn {
+  --notch: 10px;
+  display: inline-block;
+  clip-path: polygon(
+    var(--notch) 0,
+    calc(100% - var(--notch)) 0,
+    100% 50%,
+    calc(100% - var(--notch)) 100%,
+    var(--notch) 100%,
+    0 50%
+  );
+  background: rgba(255, 247, 251, 0.85);
+  padding: 1.5px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ornate-btn > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  clip-path: polygon(
+    calc(var(--notch) - 1px) 0,
+    calc(100% - var(--notch) + 1px) 0,
+    100% 50%,
+    calc(100% - var(--notch) + 1px) 100%,
+    calc(var(--notch) - 1px) 100%,
+    0 50%
+  );
+  background: rgba(26, 15, 30, 0.18);
+  backdrop-filter: blur(6px);
+  padding: 12px 34px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--dream-white);
+  white-space: nowrap;
+  transition: background 0.45s ease, color 0.45s ease;
+}
+.ornate-btn:hover {
+  transform: scale(1.045);
+}
+.ornate-btn:hover > span {
+  background: rgba(255, 247, 251, 0.92);
+  color: #4a2440;
+}
+
+/* ── sound equalizer bars ──────────────────────────────────── */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
+}
+.eq i {
+  width: 2px;
+  background: currentColor;
+  height: 30%;
+  transition: height 0.3s ease;
+}
+.eq.on i {
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+.eq.on i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.eq.on i:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.eq.on i:nth-child(4) {
+  animation-delay: 0.11s;
+}
+@keyframes eq-bounce {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+/* ── rotating star ─────────────────────────────────────────── */
+.spin-slow {
+  animation: spin 14s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── twinkling sparkles ────────────────────────────────────── */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkle var(--tw-dur, 4s) ease-in-out var(--tw-delay, 0s) infinite;
+  opacity: 0;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: var(--tw-max, 0.9); transform: scale(1) rotate(90deg); }
+}
+
+/* ── glitch flicker applied to headline while scenes switch ── */
+.glitching {
+  animation: text-glitch 0.55s steps(2, end) both;
+}
+@keyframes text-glitch {
+  0% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+  20% { clip-path: inset(12% 0 64% 0); transform: translateX(-8px); opacity: 0.85; }
+  40% { clip-path: inset(58% 0 8% 0); transform: translateX(7px); }
+  60% { clip-path: inset(28% 0 42% 0); transform: translateX(-5px); opacity: 0.6; }
+  80% { clip-path: inset(70% 0 4% 0); transform: translateX(4px); }
+  100% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+}
+
+/* ── soft text shadow for legibility over bright scenes ────── */
+.text-dream-shadow {
+  text-shadow: 0 2px 30px rgba(90, 40, 90, 0.45), 0 1px 4px rgba(60, 20, 60, 0.35);
+}
+
+/* ── menu overlay link underline sweep ─────────────────────── */
+.menu-link {
+  position: relative;
+  display: inline-block;
+}
+.menu-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── preloader ─────────────────────────────────────────────── */
+.preloader-wipe {
+  transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+  clip-path: inset(0 0 0 0);
+}
+.preloader-wipe.done {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ── butterflies ───────────────────────────────────────────── */
+.butterfly-path {
+  position: absolute;
+  left: -60px;
+  animation: fly-by linear infinite;
+  will-change: transform;
+}
+@keyframes fly-by {
+  0%   { transform: translate(0, 0) rotate(4deg); }
+  25%  { transform: translate(28vw, calc(var(--bob) * -1)) rotate(-6deg); }
+  50%  { transform: translate(52vw, var(--bob)) rotate(5deg); }
+  75%  { transform: translate(78vw, calc(var(--bob) * -0.7)) rotate(-4deg); }
+  100% { transform: translate(112vw, 0) rotate(4deg); }
+}
+.wing-l,
+.wing-r {
+  animation: flap ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+.wing-l { transform-origin: right center; }
+.wing-r { transform-origin: left center; }
+@keyframes flap {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(65deg); }
+}
+
+/* ── intro arches screen ───────────────────────────────────── */
+.intro-exit {
+  transition: opacity 1.3s cubic-bezier(0.76, 0, 0.24, 1), transform 1.3s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.intro-exit.leaving {
+  opacity: 0;
+  transform: scale(1.06);
+}
+.enter-orb {
+  position: absolute;
+  left: 50%;
+  bottom: -70px;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%) translateY(20px) scale(0.4);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 120, 190, 0.95) 0%, rgba(255, 120, 190, 0.4) 45%, transparent 70%);
+  filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.enter-wrap:hover .enter-orb {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.enter-spark {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.enter-wrap:hover .enter-spark {
+  animation: spark-rise 1.6s ease-out infinite;
+}
+.enter-wrap:hover .enter-spark:nth-child(3) { animation-delay: 0.3s; }
+.enter-wrap:hover .enter-spark:nth-child(4) { animation-delay: 0.65s; }
+.enter-wrap:hover .enter-spark:nth-child(5) { animation-delay: 1s; }
+@keyframes spark-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx, 10px), -110px) scale(1.1); }
+}
+
+/* ── fade-up entrance for scene text ───────────────────────── */
+.rise-in {
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 1.2em, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
